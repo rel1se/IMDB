@@ -1,0 +1,14 @@
+PR3> docker compose exec -T postgres psql -U postgres streaming -q -f /lab/sql
+/relations.sql 
+     child     |                     link
+---------------+----------------------------------------------
+ films         | FOREIGN KEY (genre_id) REFERENCES genres(id)
+ subscriptions | FOREIGN KEY (user_id) REFERENCES users(id)
+ plays         | FOREIGN KEY (user_id) REFERENCES users(id)
+ plays         | FOREIGN KEY (film_id) REFERENCES films(id)
+(4 rows)
+
+ id | nickname | title | label 
+----+----------+-------+-------
+  1 | Vera     | Mayak | Drama
+(1 row)

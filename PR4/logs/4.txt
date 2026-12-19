@@ -1,0 +1,6 @@
+percent = 180
+23514 new row for relation "plays" violates check constraint "plays_percent_check"
+started = '0000-00-00'
+22008 date/time field value out of range: "0000-00-00"
+id=4 after both attempts
+(75, '2026-06-15 09:30:00+00')

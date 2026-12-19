@@ -1,0 +1,3 @@
+PR3> docker compose exec -T postgres psql -U observer streaming -a -f /lab/sql/reader.sql 
+INSERT INTO films VALUES(555);
+psql:/lab/sql/reader.sql:1: ERROR:  permission denied for table films

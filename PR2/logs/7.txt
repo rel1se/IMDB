@@ -1,0 +1,6 @@
+DELETE /films/42
+{'node': 'west', 'id': 42, 'title': 'Mayak', 'available': False}
+player <- {"event": "removed", "film": 42}
+search <- {"event": "removed", "film": 42}
+GET /films/42
+{'node': 'west', 'id': 42, 'title': 'Mayak', 'available': False}

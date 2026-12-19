@@ -1,0 +1,38 @@
+name: mayak4
+services:
+  mysql:
+    image: mysql:8.4
+    command: ["--sql-mode=NO_ENGINE_SUBSTITUTION", "--default-time-zone=+03:00"]
+    environment: {MYSQL_ROOT_PASSWORD: root6, MYSQL_DATABASE: streaming}
+    ports: ["127.0.0.1:14364:3306"]
+    volumes: ["mysql_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot6"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  postgres:
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: pg6, POSTGRES_DB: streaming}
+    ports: ["127.0.0.1:16464:5432"]
+    volumes: ["pg_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d streaming"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  app:
+    image: mayak-lab4:local
+    build: .
+    pull_policy: never
+    profiles: [tools]
+    volumes: ["lab:/lab"]
+    working_dir: /lab/app
+  files:
+    image: postgres:17
+    command: ["sleep","infinity"]
+    volumes: ["lab:/lab"]
+volumes:
+  lab:
+  mysql_data:
+  pg_data:

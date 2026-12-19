@@ -1,0 +1,5 @@
+east stopped / direct GET: <urlopen error [Errno -5] No address associated with hostname>
+gateway GET /films/42
+{'node': 'west', 'id': 42, 'title': 'Mayak', 'available': True}
+{'node': 'west', 'id': 42, 'title': 'Mayak', 'available': True}
+{'node': 'west', 'id': 42, 'title': 'Mayak', 'available': True}

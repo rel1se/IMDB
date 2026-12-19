@@ -1,0 +1,5 @@
+Connect restarted / PostgreSQL 902: (902, 6, 42, 25)
+users        expected 240   actual 240   all fields OK
+films        expected 250   actual 250   all fields OK
+film_tags    expected 488   actual 488   all fields OK
+plays        expected 222   actual 222   all fields OK

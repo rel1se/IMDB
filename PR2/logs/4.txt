@@ -1,0 +1,2 @@
+sender -> ask / film=42 correlation_id=req6
+ask pending=1

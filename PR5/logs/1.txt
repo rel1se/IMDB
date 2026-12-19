@@ -1,0 +1,6 @@
+MongoDB / streaming
+users: 240
+films: 250
+plays: 220
+{'_id': 42, 'title': 'Mayak', 'tags': ['sea', 'drama', 'sea']}
+{'_id': 20, 'title': 'Film20', 'tags': 'sport'}

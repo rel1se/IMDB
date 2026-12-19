@@ -1,0 +1,7 @@
+PostgreSQL / id, percent, started (UTC)
+(1, None, None)
+(2, None, None)
+(3, 0, None)
+(4, 75, '2026-06-15 09:30:00+00')
+(5, None, None)
+None = SQL NULL

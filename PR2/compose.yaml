@@ -1,0 +1,45 @@
+name: mayak2
+services:
+  app: &app
+    image: mayak-lab2:local
+    build: .
+    pull_policy: never
+    working_dir: /lab/app
+    volumes: ["lab:/lab"]
+    command: ["uvicorn","api:app","--host","0.0.0.0","--port","8000"]
+  east:
+    <<: *app
+    environment: {NODE: east}
+    ports: ["127.0.0.1:8211:8000"]
+  west:
+    <<: *app
+    environment: {NODE: west}
+    ports: ["127.0.0.1:8212:8000"]
+  gate:
+    image: nginx:1.28-alpine
+    volumes: ["lab:/lab"]
+    command: ["nginx","-c","/lab/app/nginx.conf","-g","daemon off;"]
+    ports: ["127.0.0.1:8210:80"]
+    depends_on: [east,west]
+  bus:
+    image: rabbitmq:3.13-management
+    environment: {RABBITMQ_DEFAULT_USER: demo,RABBITMQ_DEFAULT_PASS: demo6}
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","check_running"]
+      interval: 4s
+      timeout: 10s
+      retries: 30
+  db:
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: pg6}
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U postgres"]
+      interval: 3s
+      retries: 20
+  files:
+    image: postgres:17
+    command: ["sleep","infinity"]
+    volumes: ["lab:/lab"]
+volumes:
+  lab:
+  data:

@@ -1,0 +1,7 @@
+PostgreSQL / SELECT * FROM film_tags WHERE film IN (20,42)
+(20, 'sport')
+(42, 'drama')
+(42, 'sea')
+SELECT * FROM users WHERE id=6
+(6, 'Vera', {'lang': 'ru'})
+plays: 220

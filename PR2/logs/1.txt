@@ -1,0 +1,6 @@
+OpenAPI 3.1.0
+/films/{film} ['get', 'delete']
+GET http://east:8000/films/42
+{'node': 'east', 'id': 42, 'title': 'Mayak', 'available': True}
+GET http://west:8000/films/42
+{'node': 'west', 'id': 42, 'title': 'Mayak', 'available': True}

@@ -1,0 +1,6 @@
+source task: RUNNING
+sink task: RUNNING
+MongoDB -> mayak.streaming.plays -> PostgreSQL
+INSERT MongoDB {'_id': 901, 'play_id': 901, 'viewer': 6, 'film': 42, 'percent': 25}
+SELECT * FROM history WHERE play_id=901
+(901, 'Vera', 'Mayak', 25)

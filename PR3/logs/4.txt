@@ -1,0 +1,18 @@
+PR3> docker compose exec -T postgres psql -U postgres streaming -q -f /lab/sql
+/final.sql 
+ missing_expiry 
+----------------
+             12
+(1 row)
+
+ id  | film_id 
+-----+---------
+ 478 |     999
+ 479 |     999
+ 480 |     999
+(3 rows)
+
+ source | accepted | separated 
+--------+----------+-----------
+    480 |      477 |         3
+(1 row)

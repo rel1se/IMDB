@@ -1,0 +1,2 @@
+new client / correlation_id=req6
+{"node": "west", "id": 42, "title": "Mayak", "available": true}

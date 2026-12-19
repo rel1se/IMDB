@@ -1,0 +1,4 @@
+LOAD DATABASE FROM mysql://migrator:migrate6@mysql:3306/streaming
+ INTO pgsql://postgres:pg6@postgres:5432/streaming
+ WITH include drop, create tables, create indexes, no foreign keys, downcase identifiers, schema only
+ ALTER SCHEMA 'streaming' RENAME TO 'raw';

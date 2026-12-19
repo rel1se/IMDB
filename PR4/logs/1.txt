@@ -1,0 +1,12 @@
+MySQL / sql_mode, time_zone
+('NO_ENGINE_SUBSTITUTION', '+03:00')
+id=1 / omitted percent
+('Warning', 1364, "Field 'percent' doesn't have a default value")
+id=2 / supplied 180
+('Warning', 1264, "Out of range value for column 'percent' at row 1")
+id, percent, local_time
+(1, 0, None)
+(2, 127, None)
+(3, 0, '0000-00-00 00:00:00')
+(4, 75, '2026-06-15 12:30:00')
+(5, -8, '2026-00-10 10:00:00')

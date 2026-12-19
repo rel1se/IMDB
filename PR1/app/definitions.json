@@ -1,0 +1,46 @@
+{
+  "vhosts": [
+    {
+      "name": "/"
+    },
+    {
+      "name": "/streaming"
+    }
+  ],
+  "users": [
+    {
+      "name": "admin",
+      "password": "lab_admin_6",
+      "tags": "administrator"
+    },
+    {
+      "name": "stream_svc",
+      "password": "stream_pass_6",
+      "tags": ""
+    }
+  ],
+  "permissions": [
+    {
+      "user": "admin",
+      "vhost": "/",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "admin",
+      "vhost": "/streaming",
+      "configure": ".*",
+      "write": ".*",
+      "read": ".*"
+    },
+    {
+      "user": "stream_svc",
+      "vhost": "/streaming",
+      "configure": "^(q|stream)[.].*",
+      "write": "^(q|stream)[.].*",
+      "read": "^(q|stream)[.].*"
+    }
+  ]
+}
+

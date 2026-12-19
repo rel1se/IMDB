@@ -1,0 +1,10 @@
+PR3> docker compose exec -T postgres psql -U postgres streaming -q -f /lab/sql
+/check.sql 
+  table_name   | column_name |     data_type     
+---------------+-------------+-------------------
+ films         | minutes     | integer
+ genres        | label       | character varying
+ plays         | percent     | integer
+ subscriptions | expires     | date
+ users         | nickname    | character varying
+(5 rows)

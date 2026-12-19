@@ -1,0 +1,26 @@
+name: mayak1
+services:
+  rabbitmq:
+    image: rabbitmq:3.13-management
+    hostname: rabbitmq
+    environment: {RABBITMQ_CONFIG_FILE: /lab/app/rabbitmq.conf}
+    ports: ["127.0.0.1:15776:15672","127.0.0.1:56816:5671"]
+    volumes: ["lab:/lab","data:/var/lib/rabbitmq"]
+    healthcheck:
+      test: ["CMD","rabbitmq-diagnostics","-q","check_running"]
+      interval: 4s
+      timeout: 12s
+      retries: 25
+  app:
+    image: mayak-lab1:local
+    build: .
+    pull_policy: never
+    working_dir: /lab/app
+    volumes: ["lab:/lab"]
+  files:
+    image: postgres:17
+    command: ["sleep","infinity"]
+    volumes: ["lab:/lab"]
+volumes:
+  lab:
+  data:

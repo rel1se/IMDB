@@ -1,0 +1,5 @@
+trial.end -> child charge -> user=6 amount=299 approved
+trial.end -> child charge -> user=6 amount=299 declined
+q.bank remaining=0
+stream.fail -> q.declined: user=6 amount=299 declined
+x-death reason=rejected

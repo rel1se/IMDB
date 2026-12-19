@@ -1,0 +1,76 @@
+name: mayak5
+services:
+  mongo:
+    image: mongo:8.0
+    command: ["--replSet", "rs0", "--bind_ip_all", "--wiredTigerCacheSizeGB", "0.25"]
+    ports: ["127.0.0.1:27125:27017"]
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "try { rs.status() } catch(e) {rs.initiate({_id:'rs0',members:[{_id:0,host:'mongo:27017'}]})}; quit(db.hello().isWritablePrimary?0:1)"]
+      interval: 5s
+      timeout: 10s
+      retries: 40
+  postgres:
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: pg6, POSTGRES_DB: streaming}
+    ports: ["127.0.0.1:16465:5432"]
+    volumes: ["pg_data:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d streaming"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  kafka:
+    image: quay.io/debezium/kafka:3.4.3.Final
+    hostname: kafka
+    environment:
+      CLUSTER_ID: 5Yr1SIgYQz-b4dgRmKSHzg
+      NODE_ID: 1
+      NODE_ROLE: combined
+      KAFKA_CONTROLLER_QUORUM_BOOTSTRAP_SERVERS: kafka:9093
+      KAFKA_LISTENERS: PLAINTEXT://kafka:9092,CONTROLLER://kafka:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      HEAP_OPTS: -Xmx256M -Xms128M
+    volumes: ["kafka_data:/kafka/data"]
+    healthcheck:
+      test: ["CMD", "/kafka/bin/kafka-topics.sh", "--bootstrap-server", "kafka:9092", "--list"]
+      interval: 10s
+      timeout: 20s
+      retries: 40
+  connect:
+    image: quay.io/debezium/connect:3.4.3.Final
+    environment:
+      BOOTSTRAP_SERVERS: kafka:9092
+      GROUP_ID: streaming-connect-6
+      CONFIG_STORAGE_TOPIC: connect_configs
+      OFFSET_STORAGE_TOPIC: connect_offsets
+      STATUS_STORAGE_TOPIC: connect_statuses
+      REST_HOST_NAME: 0.0.0.0
+      ADVERTISED_HOST_NAME: connect
+      HEAP_OPTS: -Xmx384M -Xms128M
+    ports: ["127.0.0.1:18185:8083"]
+    depends_on:
+      kafka: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fs", "http://localhost:8083/connectors"]
+      interval: 10s
+      timeout: 5s
+      retries: 40
+  app:
+    image: mayak-lab5:local
+    build: .
+    pull_policy: never
+    profiles: [tools]
+    working_dir: /lab/app
+    volumes: ["lab:/lab"]
+  files:
+    image: postgres:17
+    command: ["sleep","infinity"]
+    volumes: ["lab:/lab"]
+volumes:
+  lab:
+  mongo_data:
+  pg_data:
+  kafka_data:

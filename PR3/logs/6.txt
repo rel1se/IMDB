@@ -1,0 +1,24 @@
+PR3> docker compose exec -T postgres psql -U content_mgr streaming -a -f /lab/sql/manager.s
+ql 
+SELECT current_user,title FROM films WHERE id=42;
+ current_user | title 
+--------------+-------
+ content_mgr  | Mayak
+(1 row)
+
+BEGIN;
+BEGIN
+UPDATE films SET minutes=110 WHERE id=42;
+UPDATE 1
+ROLLBACK;
+ROLLBACK
+SELECT * FROM users;
+SELECT * FROM raw.users;
+psql:/lab/sql/manager.sql:5: ERROR:  permission denied for table users
+psql:/lab/sql/manager.sql:6: ERROR:  permission denied for schema raw
+LINE 1: SELECT * FROM raw.users;
+                      ^
+SELECT * FROM plays;
+SELECT * FROM subscriptions;
+psql:/lab/sql/manager.sql:7: ERROR:  permission denied for table plays
+psql:/lab/sql/manager.sql:8: ERROR:  permission denied for table subscriptions

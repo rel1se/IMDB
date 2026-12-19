@@ -1,0 +1,2 @@
+stream_svc /streaming: connected via TLS
+stream_svc /: ConnectionClosedByBroker: (530) "NOT_ALLOWED - access to vhost '/' refused for user 'stream_svc'"

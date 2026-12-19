@@ -1,0 +1,9 @@
+{
+  "connector.class": "io.debezium.connector.mongodb.MongoDbConnector",
+  "tasks.max": "1",
+  "mongodb.connection.string": "mongodb://mongo:27017/?replicaSet=rs0",
+  "topic.prefix": "mayak",
+  "collection.include.list": "streaming.plays",
+  "snapshot.mode": "initial",
+  "capture.mode": "change_streams_update_full"
+}

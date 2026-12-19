@@ -1,0 +1,10 @@
+Management GET /api/overview: HTTP 200 RabbitMQ 3.13.7
+TLS TLSv1.3 /streaming
+events  subscription.*     -> q.audit
+events  view.start         -> q.player
+events  trial.end          -> q.trial
+events  charge             -> q.bank
+fail    declined           -> q.declined
+rpc     ask                -> q.ask
+rpc     reply              -> q.reply
+events  renew.*            -> q.batch

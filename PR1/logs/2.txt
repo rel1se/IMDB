@@ -1,0 +1,8 @@
+Before restart / publisher confirms OK
+audit=2 player=1
+After restart / audit=2 player=1
+subscription.new: user=6 active persistent=True
+subscription.end: user=6 expired persistent=True
+view.start: user=6 film=42 persistent=True
+NACK -> redelivered=True
+ACK -> player=0

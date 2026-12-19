@@ -1,0 +1,5 @@
+tx_rollback: q.batch=0
+tx_commit: q.batch=3
+renew.invoice user=6
+renew.access user=6
+renew.notice user=6

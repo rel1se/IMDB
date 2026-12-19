@@ -1,0 +1,6 @@
+film=42          MySQL            PostgreSQL
+                 (hits, notes)    (hits, notes)
+start            (8, 1)           (8, 1)
+ignore 99        (8, 1)           (8, 1)
+add 2            (10, 1)           (10, 1)
+set 15           (15, 0)           (15, 1)

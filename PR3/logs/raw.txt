@@ -1,0 +1,7 @@
+PR3> docker compose run --rm -T pgloader pgloader /lab/pgloader/1.load   2>&1 
+ | findstr /i "22008 ERROR CONTEXT subscriptions" 
+2026-12-17T21:14:32.302000Z ERROR Database error 22008: date/time field value 
+out of range: "0000-00-00"
+CONTEXT: COPY subscriptions, line 20, column expires: "0000-00-00"
+             table name     errors       rows      bytes      total time
+      raw.subscriptions          1          0                     0.023s

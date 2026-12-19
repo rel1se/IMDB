@@ -1,0 +1,7 @@
+PR3> docker compose run --rm -T pgloader pgloader /lab/pgloader/2.load   2>&1 
+ | findstr /i "raw." 
+              raw.plays          0        480     6.5 kB          0.039s
+              raw.films          0        300     5.3 kB          0.036s
+              raw.users          0        240     1.9 kB          0.035s
+      raw.subscriptions          0        240     4.1 kB          0.027s
+             raw.genres          0        210     1.6 kB          0.046s

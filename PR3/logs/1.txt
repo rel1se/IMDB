@@ -1,0 +1,19 @@
+PR3> docker compose exec -T mysql sh -c "mysql -uroot -proot6 streaming -t < /
+lab/mysql/counts.sql" 
+mysql: [Warning] Using a password on the command line interface can be insecur
+e.
++-------+--------+-------+------+-------+
+| users | genres | films | subs | plays |
++-------+--------+-------+------+-------+
+|   240 |    210 |   300 |  240 |   480 |
++-------+--------+-------+------+-------+
++----+---------+------------+
+| id | user_id | expires    |
++----+---------+------------+
+| 20 |      20 | 0000-00-00 |
++----+---------+------------+
++-----+---------+---------+---------+
+| id  | user_id | film_id | percent |
++-----+---------+---------+---------+
+| 480 |       1 |     999 |      76 |
++-----+---------+---------+---------+

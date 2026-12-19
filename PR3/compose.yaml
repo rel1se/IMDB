@@ -1,0 +1,35 @@
+name: mayak3
+services:
+  mysql:
+    image: mysql:8.0
+    command: ["--default-authentication-plugin=mysql_native_password", "--sql-mode=NO_ENGINE_SUBSTITUTION"]
+    environment: {MYSQL_ROOT_PASSWORD: root6, MYSQL_DATABASE: streaming}
+    ports: ["127.0.0.1:14363:3306"]
+    volumes: ["lab:/lab", "mysql80_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot6"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+  postgres:
+    image: postgres:17
+    environment: {POSTGRES_PASSWORD: pg6, POSTGRES_DB: streaming}
+    ports: ["127.0.0.1:16463:5432"]
+    volumes: ["pg_data:/var/lib/postgresql/data", "lab:/lab"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d streaming"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  pgloader:
+    image: dimitri/pgloader:latest
+    profiles: [tools]
+    volumes: ["lab:/lab"]
+  files:
+    image: postgres:17
+    command: ["sleep","infinity"]
+    volumes: ["lab:/lab"]
+volumes:
+  lab:
+  mysql80_data:
+  pg_data:
