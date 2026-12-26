@@ -1,0 +1,4 @@
+default_version = '1.0'
+relocatable = false
+encoding = 'UTF8'
+comment = 'Подготовка текста по настраиваемым правилам'

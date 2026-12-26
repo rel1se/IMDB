@@ -1,0 +1,27 @@
+#!/bin/sh
+set -eu
+cd /lab
+sql() { psql -X -v ON_ERROR_STOP=1 -d ext_extensions -f "sql/$1.sql"; }
+case "$1" in
+install)
+    pg_config --version
+    pg_config --sharedir
+    make -s -C typo install
+    ls "$(pg_config --sharedir)"/extension/typo*
+    psql -X -c "SELECT name,default_version,installed_version FROM pg_available_extensions WHERE name='typo'" ;;
+create)
+    psql -X -v ON_ERROR_STOP=1 -f sql/01.sql
+    sql 02 ;;
+function) sql 03 ;;
+spaces) sql 04 ;;
+dump)
+    pg_dump --clean --create ext_extensions > /tmp/typo.sql
+    grep -E '^DROP DATABASE|^CREATE EXTENSION|^SELECT pg_catalog.setval' /tmp/typo.sql
+    sed -n '/^COPY typo.typo_rules/,/^\\\.$/p' /tmp/typo.sql ;;
+restore)
+    psql -X -v ON_ERROR_STOP=1 -d postgres -f /tmp/typo.sql >/tmp/restore.log
+    grep -E 'DATABASE|EXTENSION|COPY|setval|^ +4$' /tmp/restore.log ;;
+verify) sql 05 ;;
+final) sql 06 ;;
+*) exit 2 ;;
+esac
